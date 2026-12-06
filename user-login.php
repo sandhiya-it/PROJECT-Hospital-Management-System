@@ -3,7 +3,7 @@ error_reporting(0);
 include("include/config.php");
 if(isset($_POST['submit']))
 {
-$puname=$_POST['username'];	
+$puname=mysqli_real_escape_string($con,$_POST['username']);	
 $ppwd=md5($_POST['password']);
 $ret=mysqli_query($con,"SELECT * FROM users WHERE email='$puname' and password='$ppwd'");
 $num=mysqli_fetch_array($ret);
